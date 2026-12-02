@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Revery is a daily reflection practice built around one thoughtful question."
+    />
+    <title>Revery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar" aria-label="Primary navigation">
+        <button class="menu-button" type="button" aria-label="Open menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+            <path d="M4 7.5h16M4 12h16M4 16.5h16" />
+          </svg>
+        </button>
+
+        <p class="user-name">Cameron</p>
+      </header>
+
+      <main class="hero">
+        <video
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          aria-hidden="true"
+        >
+          <source src="assets/revery-background.mov" />
+        </video>
+
+        <div class="ambient-veil" aria-hidden="true"></div>
+
+        <section class="hero-content" aria-labelledby="page-title">
+          <h1 id="page-title">Revery</h1>
+          <button class="daily-entry" type="button" aria-label="Open today's question">
+            <span id="daily-date">Today</span>
+            <span class="entry-icon" aria-hidden="true">↗</span>
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

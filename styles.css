@@ -1,0 +1,218 @@
+:root {
+  --color-primary: #c4db2c;
+  --color-white: #f9f9f9;
+  --color-ink: #0e1208;
+  --nav-height: 78px;
+  --page-padding: clamp(1.25rem, 3.5vw, 3.25rem);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: #120f0d;
+  color: var(--color-white);
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.page-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: var(--nav-height) 1fr;
+}
+
+.topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+  padding-inline: var(--page-padding);
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.menu-button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: -0.75rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.menu-button:hover {
+  background: rgb(14 18 8 / 7%);
+}
+
+.menu-button:focus-visible,
+.daily-entry:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.menu-button path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.55;
+}
+
+.user-name {
+  margin: 0;
+  color: #111827;
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.hero {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-video {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.04);
+  filter: brightness(0.56) saturate(0.72) contrast(1.08) sepia(0.14);
+}
+
+.ambient-veil {
+  position: absolute;
+  z-index: -2;
+  inset: -2rem;
+  background:
+    radial-gradient(circle at 50% 40%, rgb(24 15 11 / 7%), rgb(7 4 3 / 33%) 72%),
+    rgb(18 10 7 / 18%);
+  -webkit-backdrop-filter: blur(16px) saturate(82%);
+  backdrop-filter: blur(16px) saturate(82%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3vw, 2.7rem);
+  padding: 2rem var(--page-padding) 5vh;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0;
+  color: var(--color-primary);
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(7rem, 15vw, 13.5rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.72;
+  text-rendering: geometricPrecision;
+}
+
+.daily-entry {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.7rem;
+  justify-content: center;
+  padding: 0.62rem 0.8rem 0.62rem 1rem;
+  border: 0;
+  border-radius: 0.34rem;
+  background: var(--color-primary);
+  color: var(--color-ink);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 12%);
+  cursor: pointer;
+  font-size: clamp(1rem, 1.5vw, 1.22rem);
+  font-weight: 400;
+  letter-spacing: -0.028em;
+  line-height: 1;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.daily-entry:hover {
+  transform: translateY(-2px);
+  background: #d0e73a;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 18%);
+}
+
+.daily-entry:active {
+  transform: translateY(0);
+}
+
+.entry-icon {
+  display: grid;
+  width: 1.18rem;
+  height: 1.18rem;
+  place-items: center;
+  border-radius: 0.26rem;
+  background: var(--color-ink);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nav-height: 68px;
+  }
+
+  .hero-content {
+    gap: 2rem;
+    padding-bottom: 8vh;
+  }
+
+  .hero h1 {
+    font-size: clamp(6rem, 31vw, 9rem);
+    line-height: 0.76;
+  }
+
+  .daily-entry {
+    min-height: 2.9rem;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
