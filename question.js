@@ -19,6 +19,18 @@ function revealResponseControls() {
   experience.classList.add("is-ready");
 }
 
+function countQuestionLines() {
+  const range = document.createRange();
+  range.selectNodeContents(typedQuestion);
+  const lineTops = new Set(
+    Array.from(range.getClientRects())
+      .filter((rectangle) => rectangle.width > 0)
+      .map((rectangle) => Math.round(rectangle.top)),
+  );
+
+  return lineTops.size;
+}
+
 function fitQuestionToTwoLines() {
   if (experience.hidden) return;
 
@@ -27,18 +39,22 @@ function fitQuestionToTwoLines() {
   typingCaret.style.display = "none";
   typedQuestion.textContent = questionText;
   questionTitle.style.fontSize = "";
+  questionTitle.style.maxWidth = "";
 
   let fontSize = Number.parseFloat(window.getComputedStyle(questionTitle).fontSize);
-  const minimumSize = window.innerWidth <= 640 ? 20 : 24;
+  const minimumSize = window.innerWidth <= 640 ? 20 : 28;
 
-  while (fontSize > minimumSize) {
-    const lineHeight = Number.parseFloat(window.getComputedStyle(questionTitle).lineHeight);
-    const renderedHeight = typedQuestion.getBoundingClientRect().height;
-
-    if (renderedHeight <= lineHeight * 2.05) break;
-
+  while (countQuestionLines() > 2 && fontSize > minimumSize) {
     fontSize -= 1;
     questionTitle.style.fontSize = `${fontSize}px`;
+  }
+
+  let titleWidth = questionTitle.getBoundingClientRect().width;
+  const minimumWidth = Math.min(320, experience.clientWidth);
+
+  while (countQuestionLines() < 2 && titleWidth > minimumWidth) {
+    titleWidth -= 8;
+    questionTitle.style.maxWidth = `${titleWidth}px`;
   }
 
   typedQuestion.textContent = visibleText;
