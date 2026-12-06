@@ -4,6 +4,7 @@ const questionText =
 const skeleton = document.querySelector("#question-skeleton");
 const experience = document.querySelector("#question-experience");
 const typedQuestion = document.querySelector("#typed-question");
+const contextDisclosure = document.querySelector("#context-disclosure");
 const contextToggle = document.querySelector("#context-toggle");
 const contextPanel = document.querySelector("#context-panel");
 const responseChoices = document.querySelectorAll(".response-choice");
@@ -47,18 +48,22 @@ window.setTimeout(() => {
 contextToggle.addEventListener("click", () => {
   const shouldOpen = contextToggle.getAttribute("aria-expanded") === "false";
   contextToggle.setAttribute("aria-expanded", String(shouldOpen));
-  contextToggle.textContent = shouldOpen ? "Less context" : "More context";
+  contextToggle.textContent = shouldOpen ? "Hide context" : "More context";
 
   if (shouldOpen) {
     contextPanel.hidden = false;
-    window.requestAnimationFrame(() => contextPanel.classList.add("is-open"));
+    window.requestAnimationFrame(() => {
+      contextDisclosure.classList.add("is-expanded");
+      contextPanel.classList.add("is-open");
+    });
     return;
   }
 
+  contextDisclosure.classList.remove("is-expanded");
   contextPanel.classList.remove("is-open");
   window.setTimeout(() => {
     contextPanel.hidden = true;
-  }, reduceMotion ? 0 : 240);
+  }, reduceMotion ? 0 : 360);
 });
 
 responseChoices.forEach((choice) => {
