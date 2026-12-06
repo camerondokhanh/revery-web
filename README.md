@@ -18,6 +18,7 @@ Then open `http://localhost:4173`.
 - Full-page looping video background
 - Glass blur treatment behind the central content
 - Automatically updating daily date
-- Placeholder hamburger and question-entry controls
-
-The next milestone will connect the date button to the daily-question screen.
+- Linked daily-question screen
+- One-second skeleton loading state
+- Typewriter question reveal before the response controls appear
+- Expandable neutral context and clickable writing/speaking choices
