@@ -10,6 +10,7 @@ const contextPanel = document.querySelector("#context-panel");
 const responseChoices = document.querySelectorAll(".response-choice");
 const selectionStatus = document.querySelector("#selection-status");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let contextCloseTimer;
 
 function revealResponseControls() {
   experience.classList.add("is-ready");
@@ -45,8 +46,8 @@ window.setTimeout(() => {
   });
 }, 1000);
 
-contextToggle.addEventListener("click", () => {
-  const shouldOpen = contextToggle.getAttribute("aria-expanded") === "false";
+function setContextExpanded(shouldOpen) {
+  window.clearTimeout(contextCloseTimer);
   contextToggle.setAttribute("aria-expanded", String(shouldOpen));
   contextToggle.textContent = shouldOpen ? "Hide context" : "More context";
 
@@ -61,9 +62,21 @@ contextToggle.addEventListener("click", () => {
 
   contextDisclosure.classList.remove("is-expanded");
   contextPanel.classList.remove("is-open");
-  window.setTimeout(() => {
+  contextCloseTimer = window.setTimeout(() => {
     contextPanel.hidden = true;
   }, reduceMotion ? 0 : 360);
+}
+
+contextToggle.addEventListener("click", (event) => {
+  event.stopPropagation();
+  const shouldOpen = contextToggle.getAttribute("aria-expanded") === "false";
+  setContextExpanded(shouldOpen);
+});
+
+contextDisclosure.addEventListener("click", () => {
+  if (contextToggle.getAttribute("aria-expanded") === "true") {
+    setContextExpanded(false);
+  }
 });
 
 responseChoices.forEach((choice) => {

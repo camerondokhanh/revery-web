@@ -172,27 +172,36 @@ button {
 /* Daily question */
 
 .question-page {
-  overflow: auto;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   background: var(--color-white);
   color: var(--color-ink);
 }
 
 .question-shell {
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
   display: grid;
   grid-template-rows: var(--nav-height) 1fr;
   background: var(--color-white);
 }
 
 .question-main {
+  display: grid;
   width: min(100%, 92rem);
+  min-height: 0;
   margin-inline: auto;
-  padding: clamp(3rem, 6vw, 6.5rem) var(--page-padding) clamp(2.5rem, 5vw, 5rem);
+  overflow: hidden;
+  padding: clamp(2rem, 5vh, 4rem) var(--page-padding) clamp(1.25rem, 3vh, 2.5rem);
 }
 
 .question-skeleton {
   display: grid;
+  min-height: 0;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
   gap: 1.4rem;
 }
 
@@ -239,14 +248,19 @@ button {
 }
 
 .skeleton-card-grid {
+  min-height: 0;
   margin-top: 1rem;
 }
 
 .skeleton-card {
-  min-height: clamp(15rem, 31vw, 25rem);
+  min-height: 0;
 }
 
 .question-experience {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
   opacity: 0;
   transition: opacity 220ms ease;
 }
@@ -312,10 +326,11 @@ button {
 }
 
 .context-disclosure.is-expanded {
-  max-width: 56rem;
+  max-width: 100%;
   max-height: 36rem;
   border-color: #191a17;
-  background: #f4f4f1;
+  background: transparent;
+  cursor: pointer;
 }
 
 .context-toggle {
@@ -359,13 +374,16 @@ button {
 }
 
 .response-grid {
+  min-height: 0;
+  flex: 1;
   margin-top: clamp(1.8rem, 4vw, 3.5rem);
+  overflow: hidden;
   transition-delay: 100ms;
 }
 
 .response-choice {
   display: grid;
-  min-height: clamp(15rem, 31vw, 25rem);
+  min-height: 0;
   padding: 2rem;
   place-items: center;
   border: 2px solid transparent;
@@ -398,6 +416,7 @@ button {
 }
 
 .selection-status {
+  flex: 0 0 auto;
   min-height: 1.5rem;
   margin: 1rem 0 0;
   color: #55564f;
@@ -472,12 +491,12 @@ button {
   }
 
   .question-main {
-    padding-top: 2.25rem;
+    padding: 1.5rem var(--page-padding) 0.75rem;
   }
 
   .question-title {
-    min-height: 3.2em;
-    font-size: clamp(2.15rem, 10vw, 3.3rem);
+    min-height: 2.8em;
+    font-size: clamp(1.8rem, 8vw, 2.8rem);
   }
 
   .skeleton-card-grid,
@@ -487,7 +506,28 @@ button {
 
   .skeleton-card,
   .response-choice {
-    min-height: 12rem;
+    min-height: 0;
+  }
+
+  .context-area {
+    margin-top: 1rem;
+  }
+
+  .context-panel p {
+    line-height: 1.45;
+  }
+
+  .response-grid {
+    margin-top: 1rem;
+  }
+
+  .response-choice {
+    padding: 1rem;
+  }
+
+  .selection-status {
+    min-height: 1.25rem;
+    margin-top: 0.5rem;
   }
 }
 
