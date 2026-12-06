@@ -69,30 +69,37 @@
             </div>
 
             <div class="question-controls reveal-after-question">
-              <div class="context-area">
-                <div class="context-disclosure" id="context-disclosure">
-                  <button
-                    class="context-toggle"
-                    id="context-toggle"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="context-panel"
-                  >
-                    More context
-                  </button>
+              <div class="context-area" id="context-area">
+                <div class="context-actions">
+                  <div class="context-disclosure" id="context-disclosure">
+                    <button
+                      class="context-toggle"
+                      id="context-toggle"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="context-panel"
+                    >
+                      More context
+                    </button>
 
-                  <div class="context-panel" id="context-panel" hidden>
-                    <p>
-                      Some artists and venues have begun using locked phone pouches or phone-free
-                      policies during performances. Supporters say these limits can reduce
-                      distractions, protect unreleased material, and help audiences feel more
-                      present. Critics argue that phones help people document meaningful
-                      experiences, communicate in emergencies, and share events with people who
-                      cannot attend. The debate reflects a broader tension between an artist’s
-                      control over the live experience and an attendee’s freedom to use a device
-                      they own.
-                    </p>
+                    <div class="context-panel" id="context-panel" hidden>
+                      <p>
+                        Some artists and venues have begun using locked phone pouches or phone-free
+                        policies during performances. Supporters say these limits can reduce
+                        distractions, protect unreleased material, and help audiences feel more
+                        present. Critics argue that phones help people document meaningful
+                        experiences, communicate in emergencies, and share events with people who
+                        cannot attend. The debate reflects a broader tension between an artist’s
+                        control over the live experience and an attendee’s freedom to use a device
+                        they own.
+                      </p>
+                    </div>
                   </div>
+
+                  <button class="continue-button" id="continue-button" type="button" hidden>
+                    <span>Let’s go</span>
+                    <span class="continue-arrow" aria-hidden="true">↗</span>
+                  </button>
                 </div>
               </div>
 
@@ -115,7 +122,6 @@
                 </button>
               </div>
 
-              <p class="selection-status" id="selection-status" aria-live="polite"></p>
             </div>
           </div>
         </section>

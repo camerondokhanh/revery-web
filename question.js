@@ -7,11 +7,12 @@ const questionTitle = document.querySelector(".question-title");
 const typedQuestion = document.querySelector("#typed-question");
 const typingCaret = document.querySelector(".typing-caret");
 const controlSkeleton = document.querySelector("#question-control-skeleton");
+const contextArea = document.querySelector("#context-area");
 const contextDisclosure = document.querySelector("#context-disclosure");
 const contextToggle = document.querySelector("#context-toggle");
 const contextPanel = document.querySelector("#context-panel");
+const continueButton = document.querySelector("#continue-button");
 const responseChoices = document.querySelectorAll(".response-choice");
-const selectionStatus = document.querySelector("#selection-status");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let contextCloseTimer;
 let resizeTimer;
@@ -105,6 +106,7 @@ window.addEventListener("resize", () => {
 
 function setContextExpanded(shouldOpen) {
   window.clearTimeout(contextCloseTimer);
+  contextArea.classList.toggle("is-expanded", shouldOpen);
   contextToggle.setAttribute("aria-expanded", String(shouldOpen));
   contextToggle.textContent = shouldOpen ? "Hide context" : "More context";
 
@@ -145,9 +147,11 @@ responseChoices.forEach((choice) => {
 
     choice.classList.add("is-selected");
     choice.setAttribute("aria-pressed", "true");
-    selectionStatus.textContent =
-      choice.dataset.mode === "write"
-        ? "Writing experience selected."
-        : "Speaking experience selected.";
+    continueButton.dataset.mode = choice.dataset.mode;
+
+    if (continueButton.hidden) {
+      continueButton.hidden = false;
+      window.requestAnimationFrame(() => continueButton.classList.add("is-visible"));
+    }
   });
 });

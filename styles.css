@@ -355,6 +355,12 @@ button {
   flex: 0 0 auto;
 }
 
+.context-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
 .context-disclosure {
   width: 100%;
   max-width: 8.5rem;
@@ -371,6 +377,7 @@ button {
 }
 
 .context-disclosure.is-expanded {
+  flex: 1;
   max-width: 100%;
   max-height: 36rem;
   border-color: #191a17;
@@ -396,9 +403,47 @@ button {
 }
 
 .context-toggle:focus-visible,
+.continue-button:focus-visible,
 .response-choice:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 4px;
+}
+
+.continue-button {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.8rem 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #191a17;
+  color: var(--color-white);
+  cursor: pointer;
+  font-size: 0.95rem;
+  opacity: 0;
+  transition:
+    opacity 220ms ease,
+    background-color 160ms ease;
+}
+
+.continue-button.is-visible {
+  opacity: 1;
+}
+
+.continue-button:hover {
+  background: #2d2e2a;
+}
+
+.continue-arrow {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.context-area.is-expanded .continue-button {
+  display: none;
 }
 
 .context-panel {
@@ -454,19 +499,6 @@ button {
 .response-choice.is-selected {
   border-color: #191a17;
   box-shadow: inset 0 0 0 2px var(--color-white);
-}
-
-.selection-status {
-  flex: 0 0 auto;
-  min-height: 1.5rem;
-  margin: var(--question-gap-near) 0 0;
-  color: #55564f;
-  font-size: 0.95rem;
-  text-align: center;
-}
-
-.selection-status:empty {
-  display: none;
 }
 
 .sr-only {
@@ -562,10 +594,6 @@ button {
     padding: 1rem;
   }
 
-  .selection-status {
-    min-height: 1.25rem;
-    margin-top: 0.5rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
