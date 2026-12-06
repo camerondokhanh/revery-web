@@ -155,3 +155,9 @@ responseChoices.forEach((choice) => {
     }
   });
 });
+
+continueButton.addEventListener("click", () => {
+  if (continueButton.dataset.mode === "talk") {
+    window.location.href = "talk.html";
+  }
+});

@@ -169,6 +169,222 @@ button {
     background-color 180ms ease;
 }
 
+/* One-minute camera response */
+
+.talk-page {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.talk-shell {
+  display: grid;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  grid-template-rows: var(--nav-height) 1fr;
+  overflow: hidden;
+  background: var(--color-white);
+}
+
+.talk-main {
+  display: grid;
+  width: 100%;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1.8fr) minmax(16rem, 0.78fr);
+  gap: clamp(1.4rem, 2.7vw, 3rem);
+  padding: clamp(1.5rem, 3.5vh, 3rem) var(--page-padding) clamp(1.25rem, 3vh, 2.5rem);
+}
+
+.camera-panel {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #1a1a17;
+}
+
+.camera-panel video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.camera-placeholder {
+  position: absolute;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  inset: 0;
+  padding: 2rem;
+  background: #22221e;
+  color: var(--color-white);
+  text-align: center;
+}
+
+.camera-placeholder-icon {
+  position: relative;
+  width: 4rem;
+  height: 2.8rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 0.65rem;
+}
+
+.camera-placeholder-icon::after {
+  position: absolute;
+  top: 50%;
+  right: -1.2rem;
+  width: 1rem;
+  height: 1.7rem;
+  border-radius: 0 0.35rem 0.35rem 0;
+  background: var(--color-primary);
+  content: "";
+  transform: translateY(-50%);
+}
+
+.camera-placeholder p {
+  max-width: 24rem;
+  margin: 0;
+  color: #ddddD5;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.recording-indicator {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(20 20 17 / 72%);
+  color: var(--color-white);
+  font-size: 0.83rem;
+  letter-spacing: 0.01em;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.recording-indicator span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #e94b35;
+}
+
+.talk-sidebar {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vh, 2.5rem);
+}
+
+.talk-question-card {
+  flex: 0 0 auto;
+  padding: clamp(1.25rem, 2vw, 2rem);
+  border-radius: 0.5rem;
+  background: var(--color-primary);
+}
+
+.talk-question-card p {
+  margin: 0;
+  color: #191a17;
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+}
+
+.recording-control {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  place-items: center;
+}
+
+.start-recording,
+.countdown-ring {
+  width: min(100%, 17rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.start-recording {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 0;
+  background: var(--color-primary);
+  color: #191a17;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.start-recording:hover {
+  background: #b8ce28;
+}
+
+.start-recording:focus-visible {
+  outline: 3px solid #191a17;
+  outline-offset: 5px;
+}
+
+.start-label {
+  font-size: clamp(2.1rem, 4vw, 3.8rem);
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.start-duration {
+  margin-top: 0.6rem;
+  font-size: clamp(0.9rem, 1.35vw, 1.15rem);
+}
+
+.countdown-ring {
+  --progress: 1;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(
+    var(--color-primary) calc(var(--progress) * 1turn),
+    #deded8 0
+  );
+}
+
+.countdown-ring::before {
+  position: absolute;
+  border-radius: inherit;
+  background: var(--color-white);
+  content: "";
+  inset: 0.5rem;
+}
+
+.countdown-ring.is-complete {
+  background: var(--color-primary);
+}
+
+.countdown-value {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0;
+  color: #191a17;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  letter-spacing: -0.05em;
+}
+
 /* Daily question */
 
 .question-page {
@@ -592,6 +808,37 @@ button {
 
   .response-choice {
     padding: 1rem;
+  }
+
+  .talk-main {
+    grid-template-columns: minmax(0, 1.45fr) minmax(9rem, 0.75fr);
+    gap: 1rem;
+    padding: 1rem var(--page-padding);
+  }
+
+  .talk-sidebar {
+    gap: 1rem;
+  }
+
+  .talk-question-card {
+    padding: 1rem;
+  }
+
+  .talk-question-card p {
+    font-size: clamp(0.95rem, 3.6vw, 1.25rem);
+  }
+
+  .start-recording,
+  .countdown-ring {
+    width: min(100%, 10rem);
+  }
+
+  .start-label {
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
+  }
+
+  .countdown-value {
+    font-size: clamp(2rem, 10vw, 3.4rem);
   }
 
 }

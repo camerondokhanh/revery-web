@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Record a one-minute response to today’s Revery question."
+    />
+    <title>Talk About It — Revery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="talk-page">
+    <div class="talk-shell">
+      <header class="topbar" aria-label="Primary navigation">
+        <a class="menu-button" href="question.html" aria-label="Return to today’s question">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+            <path d="M4 7.5h16M4 12h16M4 16.5h16" />
+          </svg>
+        </a>
+
+        <p class="user-name">Cameron</p>
+      </header>
+
+      <main class="talk-main">
+        <section class="camera-panel" aria-label="Camera preview">
+          <video id="camera-preview" autoplay muted playsinline></video>
+          <div class="camera-placeholder" id="camera-placeholder">
+            <div class="camera-placeholder-icon" aria-hidden="true"></div>
+            <p id="camera-status" role="status">Connecting to your camera…</p>
+          </div>
+          <div class="recording-indicator" id="recording-indicator" hidden>
+            <span aria-hidden="true"></span>
+            Recording
+          </div>
+        </section>
+
+        <aside class="talk-sidebar">
+          <section class="talk-question-card" aria-labelledby="talk-question">
+            <p id="talk-question">
+              Why do you think some artists are not allowing phones at their concerts?
+            </p>
+          </section>
+
+          <div class="recording-control">
+            <button class="start-recording" id="start-recording" type="button">
+              <span class="start-label">Start</span>
+              <span class="start-duration">60 sec</span>
+            </button>
+
+            <div
+              class="countdown-ring"
+              id="countdown-ring"
+              role="timer"
+              aria-live="polite"
+              aria-label="60 seconds remaining"
+              hidden
+            >
+              <p class="countdown-value"><span id="countdown-value">60</span> s</p>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="talk.js"></script>
+  </body>
+</html>
