@@ -7,6 +7,9 @@ const startButton = document.querySelector("#start-recording");
 const countdownRing = document.querySelector("#countdown-ring");
 const countdownValue = document.querySelector("#countdown-value");
 const recordingIndicator = document.querySelector("#recording-indicator");
+const talkMain = document.querySelector("#talk-main");
+const talkSkeleton = document.querySelector("#talk-skeleton");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let mediaStream;
 let mediaRecorder;
@@ -114,3 +117,11 @@ window.addEventListener("beforeunload", () => {
 });
 
 connectCamera();
+
+window.setTimeout(() => {
+  talkMain.classList.add("is-ready");
+  talkSkeleton.setAttribute("aria-busy", "false");
+  window.setTimeout(() => {
+    talkSkeleton.hidden = true;
+  }, reduceMotion ? 0 : 420);
+}, 1000);

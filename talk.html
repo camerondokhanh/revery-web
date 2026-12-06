@@ -28,8 +28,21 @@
         <p class="user-name">Cameron</p>
       </header>
 
-      <main class="talk-main">
-        <section class="camera-panel" aria-label="Camera preview">
+      <main class="talk-main" id="talk-main">
+        <div
+          class="talk-skeleton"
+          id="talk-skeleton"
+          aria-label="Loading the camera response experience"
+          aria-busy="true"
+        >
+          <div class="talk-skeleton-camera talk-skeleton-shape"></div>
+          <div class="talk-skeleton-sidebar">
+            <div class="talk-skeleton-question talk-skeleton-shape"></div>
+            <div class="talk-skeleton-circle talk-skeleton-shape"></div>
+          </div>
+        </div>
+
+        <section class="camera-panel talk-loaded-content" aria-label="Camera preview">
           <video id="camera-preview" autoplay muted playsinline></video>
           <div class="camera-placeholder" id="camera-placeholder">
             <div class="camera-placeholder-icon" aria-hidden="true"></div>
@@ -41,7 +54,7 @@
           </div>
         </section>
 
-        <aside class="talk-sidebar">
+        <aside class="talk-sidebar talk-loaded-content">
           <section class="talk-question-card" aria-labelledby="talk-question">
             <p id="talk-question">
               Why do you think some artists are not allowing phones at their concerts?

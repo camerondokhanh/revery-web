@@ -190,12 +190,79 @@ button {
 }
 
 .talk-main {
+  position: relative;
   display: grid;
   width: 100%;
   min-height: 0;
   grid-template-columns: minmax(0, 1.8fr) minmax(16rem, 0.78fr);
   gap: clamp(1.4rem, 2.7vw, 3rem);
   padding: clamp(1.5rem, 3.5vh, 3rem) var(--page-padding) clamp(1.25rem, 3vh, 2.5rem);
+}
+
+.talk-skeleton {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1.8fr) minmax(16rem, 0.78fr);
+  gap: clamp(1.4rem, 2.7vw, 3rem);
+  opacity: 1;
+  transition: opacity 420ms ease;
+  inset: clamp(1.5rem, 3.5vh, 3rem) var(--page-padding) clamp(1.25rem, 3vh, 2.5rem);
+}
+
+.talk-main.is-ready .talk-skeleton {
+  opacity: 0;
+}
+
+.talk-skeleton-sidebar {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vh, 2.5rem);
+}
+
+.talk-skeleton-shape {
+  position: relative;
+  overflow: hidden;
+  background: #e6e6e1;
+}
+
+.talk-skeleton-shape::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 18%, rgb(255 255 255 / 72%) 48%, transparent 78%);
+  content: "";
+  transform: translateX(-100%);
+  animation: skeleton-shimmer 950ms ease-in-out infinite;
+}
+
+.talk-skeleton-camera {
+  min-width: 0;
+  min-height: 0;
+  border-radius: 1rem;
+}
+
+.talk-skeleton-question {
+  min-height: clamp(7.5rem, 16vh, 10rem);
+  border-radius: 0.5rem;
+}
+
+.talk-skeleton-circle {
+  width: 100%;
+  margin-block: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.talk-loaded-content {
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.talk-main.is-ready .talk-loaded-content {
+  opacity: 1;
 }
 
 .camera-panel {
@@ -291,14 +358,16 @@ button {
 .talk-question-card {
   flex: 0 0 auto;
   padding: clamp(1.25rem, 2vw, 2rem);
+  border: 1px solid #191a17;
   border-radius: 0.5rem;
-  background: var(--color-primary);
+  background: transparent;
 }
 
 .talk-question-card p {
   margin: 0;
   color: #191a17;
   font-size: clamp(1.2rem, 2vw, 2rem);
+  font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.18;
 }
@@ -312,7 +381,7 @@ button {
 
 .start-recording,
 .countdown-ring {
-  width: min(100%, 17rem);
+  width: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
 }
@@ -816,6 +885,16 @@ button {
     padding: 1rem var(--page-padding);
   }
 
+  .talk-skeleton {
+    grid-template-columns: minmax(0, 1.45fr) minmax(9rem, 0.75fr);
+    gap: 1rem;
+    inset: 1rem var(--page-padding);
+  }
+
+  .talk-skeleton-sidebar {
+    gap: 1rem;
+  }
+
   .talk-sidebar {
     gap: 1rem;
   }
@@ -830,7 +909,7 @@ button {
 
   .start-recording,
   .countdown-ring {
-    width: min(100%, 10rem);
+    width: 100%;
   }
 
   .start-label {
