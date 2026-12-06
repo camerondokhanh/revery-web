@@ -55,52 +55,69 @@
             ></span>
           </h1>
 
-          <div class="context-area reveal-after-question">
-            <div class="context-disclosure" id="context-disclosure">
-              <button
-                class="context-toggle"
-                id="context-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="context-panel"
-              >
-                More context
-              </button>
-
-              <div class="context-panel" id="context-panel" hidden>
-                <p>
-                  Some artists and venues have begun using locked phone pouches or phone-free
-                  policies during performances. Supporters say these limits can reduce
-                  distractions, protect unreleased material, and help audiences feel more present.
-                  Critics argue that phones help people document meaningful experiences,
-                  communicate in emergencies, and share events with people who cannot attend. The
-                  debate reflects a broader tension between an artist’s control over the live
-                  experience and an attendee’s freedom to use a device they own.
-                </p>
+          <div class="question-action-stage">
+            <div
+              class="question-control-skeleton"
+              id="question-control-skeleton"
+              aria-hidden="true"
+            >
+              <div class="skeleton-button"></div>
+              <div class="skeleton-card-grid">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
               </div>
             </div>
-          </div>
 
-          <div class="response-grid reveal-after-question" aria-label="Choose how to respond">
-            <button
-              class="response-choice"
-              type="button"
-              data-mode="write"
-              aria-pressed="false"
-            >
-              <span>Let’s <strong>write</strong> about it</span>
-            </button>
-            <button
-              class="response-choice"
-              type="button"
-              data-mode="talk"
-              aria-pressed="false"
-            >
-              <span>Let’s <strong>talk</strong> about it</span>
-            </button>
-          </div>
+            <div class="question-controls reveal-after-question">
+              <div class="context-area">
+                <div class="context-disclosure" id="context-disclosure">
+                  <button
+                    class="context-toggle"
+                    id="context-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="context-panel"
+                  >
+                    More context
+                  </button>
 
-          <p class="selection-status" id="selection-status" aria-live="polite"></p>
+                  <div class="context-panel" id="context-panel" hidden>
+                    <p>
+                      Some artists and venues have begun using locked phone pouches or phone-free
+                      policies during performances. Supporters say these limits can reduce
+                      distractions, protect unreleased material, and help audiences feel more
+                      present. Critics argue that phones help people document meaningful
+                      experiences, communicate in emergencies, and share events with people who
+                      cannot attend. The debate reflects a broader tension between an artist’s
+                      control over the live experience and an attendee’s freedom to use a device
+                      they own.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="response-grid" aria-label="Choose how to respond">
+                <button
+                  class="response-choice"
+                  type="button"
+                  data-mode="write"
+                  aria-pressed="false"
+                >
+                  <span>Let’s <strong>write</strong> about it</span>
+                </button>
+                <button
+                  class="response-choice"
+                  type="button"
+                  data-mode="talk"
+                  aria-pressed="false"
+                >
+                  <span>Let’s <strong>talk</strong> about it</span>
+                </button>
+              </div>
+
+              <p class="selection-status" id="selection-status" aria-live="polite"></p>
+            </div>
+          </div>
         </section>
       </main>
     </div>
