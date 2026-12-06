@@ -195,7 +195,7 @@ button {
   min-height: 0;
   margin-inline: auto;
   overflow: hidden;
-  padding: clamp(2rem, 5vh, 4rem) var(--page-padding) clamp(1.25rem, 3vh, 2.5rem);
+  padding: clamp(1.5rem, 3.5vh, 3rem) var(--page-padding) clamp(1.25rem, 3vh, 2.5rem);
 }
 
 .question-skeleton {
@@ -257,8 +257,8 @@ button {
 }
 
 .question-experience {
-  --question-gap-near: clamp(0.75rem, 1.6vh, 1rem);
-  --question-gap-far: clamp(1.4rem, 3vh, 2rem);
+  --question-gap-near: 1.5rem;
+  --question-gap-far: 2.75rem;
 
   display: flex;
   height: 100%;
