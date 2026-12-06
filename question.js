@@ -3,7 +3,9 @@ const questionText =
 
 const skeleton = document.querySelector("#question-skeleton");
 const experience = document.querySelector("#question-experience");
+const questionTitle = document.querySelector(".question-title");
 const typedQuestion = document.querySelector("#typed-question");
+const typingCaret = document.querySelector(".typing-caret");
 const contextDisclosure = document.querySelector("#context-disclosure");
 const contextToggle = document.querySelector("#context-toggle");
 const contextPanel = document.querySelector("#context-panel");
@@ -11,9 +13,37 @@ const responseChoices = document.querySelectorAll(".response-choice");
 const selectionStatus = document.querySelector("#selection-status");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let contextCloseTimer;
+let resizeTimer;
 
 function revealResponseControls() {
   experience.classList.add("is-ready");
+}
+
+function fitQuestionToTwoLines() {
+  if (experience.hidden) return;
+
+  const visibleText = typedQuestion.textContent;
+  typedQuestion.style.visibility = "hidden";
+  typingCaret.style.display = "none";
+  typedQuestion.textContent = questionText;
+  questionTitle.style.fontSize = "";
+
+  let fontSize = Number.parseFloat(window.getComputedStyle(questionTitle).fontSize);
+  const minimumSize = window.innerWidth <= 640 ? 20 : 24;
+
+  while (fontSize > minimumSize) {
+    const lineHeight = Number.parseFloat(window.getComputedStyle(questionTitle).lineHeight);
+    const renderedHeight = typedQuestion.getBoundingClientRect().height;
+
+    if (renderedHeight <= lineHeight * 2.05) break;
+
+    fontSize -= 1;
+    questionTitle.style.fontSize = `${fontSize}px`;
+  }
+
+  typedQuestion.textContent = visibleText;
+  typedQuestion.style.visibility = "";
+  typingCaret.style.display = "";
 }
 
 function typeQuestion() {
@@ -41,10 +71,16 @@ window.setTimeout(() => {
   experience.hidden = false;
 
   window.requestAnimationFrame(() => {
+    fitQuestionToTwoLines();
     experience.classList.add("is-visible");
     typeQuestion();
   });
 }, 1000);
+
+window.addEventListener("resize", () => {
+  window.clearTimeout(resizeTimer);
+  resizeTimer = window.setTimeout(fitQuestionToTwoLines, 120);
+});
 
 function setContextExpanded(shouldOpen) {
   window.clearTimeout(contextCloseTimer);
