@@ -6,6 +6,7 @@ const experience = document.querySelector("#question-experience");
 const questionTitle = document.querySelector(".question-title");
 const typedQuestion = document.querySelector("#typed-question");
 const typingCaret = document.querySelector(".typing-caret");
+const controlSkeleton = document.querySelector("#question-control-skeleton");
 const contextDisclosure = document.querySelector("#context-disclosure");
 const contextToggle = document.querySelector("#context-toggle");
 const contextPanel = document.querySelector("#context-panel");
@@ -16,7 +17,11 @@ let contextCloseTimer;
 let resizeTimer;
 
 function revealResponseControls() {
+  controlSkeleton?.classList.add("is-leaving");
   experience.classList.add("is-ready");
+  window.setTimeout(() => {
+    if (controlSkeleton) controlSkeleton.hidden = true;
+  }, reduceMotion ? 0 : 460);
 }
 
 function countQuestionLines() {
