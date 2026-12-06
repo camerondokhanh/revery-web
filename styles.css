@@ -191,9 +191,9 @@ button {
 
 .question-main {
   display: grid;
-  width: min(100%, 92rem);
+  width: 100%;
   min-height: 0;
-  margin-inline: auto;
+  margin-inline: 0;
   overflow: hidden;
   padding: clamp(1.5rem, 3.5vh, 3rem) var(--page-padding) clamp(1.25rem, 3vh, 2.5rem);
 }
