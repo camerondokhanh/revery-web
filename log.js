@@ -1,6 +1,9 @@
 const filters = document.querySelectorAll(".log-filter");
 const entries = document.querySelectorAll(".reverie-entry");
 const emptyState = document.querySelector("#log-empty");
+const logMain = document.querySelector("#log-main");
+const logLoading = document.querySelector("#log-loading");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 filters.forEach((filterButton) => {
   filterButton.addEventListener("click", () => {
@@ -22,3 +25,11 @@ filters.forEach((filterButton) => {
     emptyState.hidden = visibleEntries > 0;
   });
 });
+
+window.setTimeout(() => {
+  logMain.classList.add("is-ready");
+  logLoading.setAttribute("aria-busy", "false");
+  window.setTimeout(() => {
+    logLoading.hidden = true;
+  }, reduceMotion ? 0 : 420);
+}, 1000);
