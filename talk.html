@@ -108,7 +108,26 @@
       >
         <div class="submit-confirmation-content">
           <h1 id="submit-confirmation-title">Are you ready to submit?</h1>
-          <button class="submit-recording" id="submit-recording" type="button">Submit</button>
+          <div class="submit-actions">
+            <button
+              class="confirmation-action retry-recording"
+              id="retry-recording"
+              type="button"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M7.2 8.4H3.8V5M4.2 8.1A8 8 0 1 1 4 15.5" />
+              </svg>
+              <span>Retry</span>
+            </button>
+            <button
+              class="confirmation-action submit-recording"
+              id="submit-recording"
+              type="button"
+            >
+              Submit
+            </button>
+          </div>
+          <p class="retry-count" id="retry-count">1/1 retry left</p>
         </div>
       </section>
     </div>

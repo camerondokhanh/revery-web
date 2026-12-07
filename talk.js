@@ -10,6 +10,8 @@ const recordingIndicator = document.querySelector("#recording-indicator");
 const finishButton = document.querySelector("#finish-recording");
 const submitConfirmation = document.querySelector("#submit-confirmation");
 const submitButton = document.querySelector("#submit-recording");
+const retryButton = document.querySelector("#retry-recording");
+const retryCount = document.querySelector("#retry-count");
 const talkMain = document.querySelector("#talk-main");
 const talkSkeleton = document.querySelector("#talk-skeleton");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -19,6 +21,7 @@ let mediaRecorder;
 let recordedChunks = [];
 let countdownTimer;
 let isRunning = false;
+let retriesRemaining = 1;
 
 function setCameraMessage(message) {
   cameraStatus.textContent = message;
@@ -78,6 +81,30 @@ function showSubmitConfirmation() {
   });
 }
 
+function hideSubmitConfirmation() {
+  submitConfirmation.classList.remove("is-visible");
+  window.setTimeout(() => {
+    submitConfirmation.hidden = true;
+  }, reduceMotion ? 0 : 320);
+}
+
+function retryRecording() {
+  if (retriesRemaining < 1) return;
+
+  retriesRemaining -= 1;
+  retryCount.textContent = "0/1 retries left";
+  retryButton.disabled = true;
+  recordedChunks = [];
+  countdownValue.textContent = String(RECORDING_DURATION_SECONDS);
+  countdownRing.style.setProperty("--progress", "1");
+  countdownRing.classList.remove("is-complete");
+  countdownRing.setAttribute("aria-label", "60 seconds remaining");
+  countdownRing.hidden = true;
+  startButton.hidden = false;
+  hideSubmitConfirmation();
+  startButton.focus({ preventScroll: true });
+}
+
 function finishRecording(completedNaturally = false) {
   if (!isRunning) return;
   window.clearInterval(countdownTimer);
@@ -129,6 +156,7 @@ function beginCountdown() {
 
 startButton.addEventListener("click", beginCountdown);
 finishButton.addEventListener("click", () => finishRecording(false));
+retryButton.addEventListener("click", retryRecording);
 window.addEventListener("beforeunload", () => {
   window.clearInterval(countdownTimer);
   mediaStream?.getTracks().forEach((track) => track.stop());

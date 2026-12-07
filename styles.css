@@ -536,6 +536,12 @@ button {
   text-align: center;
 }
 
+.submit-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
 .submit-confirmation h1 {
   max-width: 12ch;
   margin: 0;
@@ -547,9 +553,13 @@ button {
   text-wrap: balance;
 }
 
-.submit-recording {
+.confirmation-action {
+  display: inline-flex;
   min-width: 9.5rem;
   min-height: 3.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
   padding: 0.85rem 1.6rem;
   border: 1px solid #191a17;
   border-radius: 0.5rem;
@@ -562,14 +572,49 @@ button {
     color 160ms ease;
 }
 
-.submit-recording:hover {
-  background: #191a17;
-  color: var(--color-white);
+.confirmation-action:hover:not(:disabled) {
+  background: var(--color-primary);
+  color: #191a17;
 }
 
-.submit-recording:focus-visible {
+.confirmation-action:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 4px;
+}
+
+.confirmation-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.retry-recording svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.retry-recording path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.retry-count {
+  margin: -1.75rem 0 0;
+  color: #4b4c46;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+  .submit-actions {
+    gap: 0.65rem;
+  }
+
+  .confirmation-action {
+    min-width: 8rem;
+    padding-inline: 1rem;
+  }
 }
 
 /* Daily question */
