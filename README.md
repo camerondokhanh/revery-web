@@ -2,6 +2,10 @@
 
 Static web prototype for the Revery daily reflection experience.
 
+## Live website
+
+[Open Revery](https://camerondokhanh.github.io/revery-web/)
+
 ## Run locally
 
 From this directory:
