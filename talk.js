@@ -157,6 +157,9 @@ function beginCountdown() {
 startButton.addEventListener("click", beginCountdown);
 finishButton.addEventListener("click", () => finishRecording(false));
 retryButton.addEventListener("click", retryRecording);
+submitButton.addEventListener("click", () => {
+  window.location.href = "log.html";
+});
 window.addEventListener("beforeunload", () => {
   window.clearInterval(countdownTimer);
   mediaStream?.getTracks().forEach((track) => track.stop());

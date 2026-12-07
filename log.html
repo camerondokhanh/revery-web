@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A private log of Cameron’s Revery reflections."
+    />
+    <title>Every Reverie — Revery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="log-page">
+    <div class="log-shell">
+      <header class="topbar" aria-label="Primary navigation">
+        <a class="menu-button" href="index.html" aria-label="Return home">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+            <path d="M4 7.5h16M4 12h16M4 16.5h16" />
+          </svg>
+        </a>
+
+        <p class="user-name">Cameron</p>
+      </header>
+
+      <main class="log-main">
+        <section class="log-heading" aria-labelledby="log-title">
+          <h1 id="log-title">Every reverie</h1>
+
+          <div class="log-filters" aria-label="Filter reflection log">
+            <button class="log-filter is-active" type="button" data-filter="all" aria-pressed="true">
+              All
+            </button>
+            <button class="log-filter" type="button" data-filter="video" aria-pressed="false">
+              Video
+            </button>
+            <button class="log-filter" type="button" data-filter="writing" aria-pressed="false">
+              Writing
+            </button>
+            <button class="log-filter" type="button" data-filter="transcript" aria-pressed="false">
+              Transcripts
+            </button>
+          </div>
+        </section>
+
+        <section class="reverie-list" aria-label="Saved reflections">
+          <article class="reverie-entry" data-type="video">
+            <button class="reverie-icon-button" type="button" aria-label="Open December 6 video reflection">
+              <img src="assets/button-microphone.png" alt="" />
+            </button>
+            <div class="reverie-copy">
+              <time datetime="2026-12-06">December 6, 2026</time>
+              <h2>Why do you think some artists are not allowing phones at their concerts?</h2>
+            </div>
+            <p class="reverie-type">Video</p>
+          </article>
+
+          <article class="reverie-entry" data-type="writing">
+            <button class="reverie-icon-button" type="button" aria-label="Open December 5 writing reflection">
+              <img src="assets/button-writing-hand.png" alt="" />
+            </button>
+            <div class="reverie-copy">
+              <time datetime="2026-12-05">December 5, 2026</time>
+              <h2>How should companies balance the promise of autonomous AI agents with meaningful human oversight?</h2>
+            </div>
+            <p class="reverie-type">Writing</p>
+          </article>
+
+          <article class="reverie-entry" data-type="writing">
+            <button class="reverie-icon-button" type="button" aria-label="Open December 4 writing reflection">
+              <img src="assets/button-writing-hand.png" alt="" />
+            </button>
+            <div class="reverie-copy">
+              <time datetime="2026-12-04">December 4, 2026</time>
+              <h2>What should determine whether a new wearable AI device earns a place in our daily lives?</h2>
+            </div>
+            <p class="reverie-type">Writing</p>
+          </article>
+
+          <div class="log-empty" id="log-empty" hidden>
+            <p>No transcript entries yet.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="log.js"></script>
+  </body>
+</html>

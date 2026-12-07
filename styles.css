@@ -606,6 +606,160 @@ button {
   font-size: 0.9rem;
 }
 
+/* Reflection log */
+
+.log-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-y: auto;
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.log-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--color-white);
+}
+
+.log-main {
+  width: 100%;
+  padding: clamp(2.5rem, 7vh, 6rem) var(--page-padding) clamp(3rem, 7vh, 6rem);
+}
+
+.log-heading,
+.reverie-list {
+  width: min(100%, 78rem);
+}
+
+.log-heading h1 {
+  margin: 0;
+  color: #191a17;
+  font-size: clamp(2.5rem, 4.8vw, 4.8rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.log-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: clamp(1.6rem, 3.5vh, 2.5rem);
+}
+
+.log-filter {
+  min-width: 6.3rem;
+  min-height: 2.85rem;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid #191a17;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #191a17;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.log-filter:hover {
+  background: var(--color-primary);
+}
+
+.log-filter.is-active {
+  background: #191a17;
+  color: var(--color-white);
+}
+
+.log-filter:focus-visible,
+.reverie-icon-button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.reverie-list {
+  margin-top: clamp(2.25rem, 5vh, 4rem);
+}
+
+.reverie-entry {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0 0 1.1rem;
+  border-bottom: 1px solid #deded8;
+  margin-bottom: 1.1rem;
+}
+
+.reverie-icon-button {
+  display: grid;
+  width: 4.75rem;
+  height: 4.75rem;
+  padding: 0.4rem;
+  place-items: center;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--color-primary);
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 160ms ease;
+}
+
+.reverie-icon-button:hover {
+  background: #b8ce28;
+}
+
+.reverie-icon-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.reverie-copy {
+  min-width: 0;
+}
+
+.reverie-copy time {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #6b6c65;
+  font-size: 0.9rem;
+}
+
+.reverie-copy h2 {
+  max-width: 54rem;
+  margin: 0;
+  color: #191a17;
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.32;
+}
+
+.reverie-type {
+  align-self: center;
+  margin: 0;
+  color: #4b4c46;
+  font-size: 0.95rem;
+  text-align: right;
+}
+
+.log-empty {
+  display: grid;
+  min-height: 12rem;
+  place-items: center;
+  border: 1px solid #deded8;
+  border-radius: 1rem;
+  color: #6b6c65;
+  text-align: center;
+}
+
+.log-empty p {
+  margin: 0;
+  font-size: 1rem;
+}
+
 @media (max-width: 480px) {
   .submit-actions {
     gap: 0.65rem;
@@ -1081,6 +1235,31 @@ button {
 
   .countdown-value {
     font-size: clamp(2rem, 10vw, 3.4rem);
+  }
+
+  .log-main {
+    padding-top: 2.5rem;
+  }
+
+  .log-filter {
+    min-width: 0;
+    flex: 1 1 calc(50% - 0.7rem);
+  }
+
+  .reverie-entry {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .reverie-icon-button {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .reverie-type {
+    grid-column: 2;
+    margin-top: -0.5rem;
+    text-align: left;
   }
 
 }
