@@ -693,7 +693,6 @@ button {
   gap: 1.25rem;
   padding: 0.65rem 0 1.1rem;
   border-bottom: 1px solid #deded8;
-  border-radius: 0.75rem 0.75rem 0 0;
   margin: -0.65rem 0 1.1rem;
   cursor: pointer;
   transition: background-color 160ms ease;
@@ -752,6 +751,7 @@ button {
 .reverie-type {
   align-self: center;
   margin: 0;
+  padding-right: clamp(0.75rem, 1.2vw, 1.25rem);
   color: #4b4c46;
   font-size: 0.95rem;
   text-align: right;
