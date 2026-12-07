@@ -443,15 +443,71 @@ button {
 }
 
 .countdown-value {
-  position: relative;
+  position: absolute;
   z-index: 1;
   display: flex;
   align-items: baseline;
   gap: 0.45rem;
+  top: 50%;
+  left: 50%;
   margin: 0;
   color: #191a17;
   font-size: clamp(2.8rem, 5vw, 5rem);
   letter-spacing: -0.05em;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+
+.timer-actions {
+  position: absolute;
+  z-index: 1;
+  bottom: 16%;
+  left: 50%;
+  display: flex;
+  gap: 0.65rem;
+  transform: translateX(-50%);
+}
+
+.timer-icon-button {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #191a17;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #191a17;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.timer-icon-button:hover {
+  background: #191a17;
+  color: var(--color-white);
+}
+
+.timer-icon-button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.timer-icon-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.timer-icon-button path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.timer-icon-button rect {
+  fill: currentColor;
 }
 
 /* Daily question */
